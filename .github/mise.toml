@@ -15,4 +15,4 @@ run = "arbitre update --apply"
 
 [tasks.lint]
 tools = { "arbitre" = "latest" }
-run = "arbitre -i unpinned-uses"
+run = "arbitre -i unpinned-uses -i unpinned-images"
