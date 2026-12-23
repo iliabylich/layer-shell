@@ -1,4 +1,5 @@
 name: release
+run-name: release v${{ inputs.version }}
 
 on:
   workflow_dispatch:
@@ -8,8 +9,7 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 defaults:
   run:
@@ -22,11 +22,15 @@ jobs:
   release:
     runs-on: ubuntu-latest
     container: debian:sid
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
     env:
       VERSION: ${{ inputs.version }}
     steps:
       - run: apt-get update
-      - run: apt-get install -y git ca-certificates curl build-essential pkg-config
+      - run: apt-get install -y git gh jq ca-certificates curl build-essential pkg-config
 
       - uses: actions/checkout@v7
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -40,9 +44,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: jdx/mise-action@v5
-      - run: mise run release
-
-      - uses: ncipollo/release-action@v1
         with:
-          artifacts: "builddir/ui/layer-shell,systemd/layer-shell.service"
-          tag: v${{ inputs.version }}
+          cache: false
+      - run: mise run release --version "$VERSION"
+
+      - run: gh release create "v$VERSION" --notes "" -- target/debian/*.deb
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: iliabylich/minippa@push
+        with:
+          file: target/debian/layer-shell_${{ inputs.version }}_amd64.deb
+          url: ${{ secrets.DEB_DEPLOY_URL }}

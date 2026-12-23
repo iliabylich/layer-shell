@@ -43,3 +43,20 @@ panic = "abort"
 [[example]]
 name = "just-io"
 path = "src/examples/just-io.rs"
+
+[package.metadata.deb]
+name = "layer-shell"
+maintainer = "Ilya Bylich"
+extended-description = ""
+assets = [
+    [
+        "builddir/ui/layer-shell",
+        "usr/bin/layer-shell",
+        "755",
+    ],
+    [
+        "systemd/layer-shell.service",
+        "usr/lib/systemd/user/layer-shell.service",
+        "644",
+    ],
+]

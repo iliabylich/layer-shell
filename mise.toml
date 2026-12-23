@@ -74,10 +74,13 @@ run = [
 ]
 
 [tasks.release]
+usage = 'flag "--version <version>" required=#true help="Release version in MAJOR.MINOR.PATCH format"'
+tools = { "cargo:cargo-deb" = "latest" }
 run = [
     'rm -rf builddir',
     'meson setup builddir --buildtype=release',
     'meson compile -C builddir',
+    'cargo deb --no-build --deb-version "{{usage.version}}" -p layer-shell-io',
 ]
 
 [tasks."cargo:outdated"]
