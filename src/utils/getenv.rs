@@ -4,39 +4,27 @@ pub struct EnvHelper;
 
 impl EnvHelper {
     pub(crate) fn home() -> &'static str {
-        let Some(home) = getenv(c"HOME") else {
-            panic!("no $HOME")
-        };
-        let Ok(home) = core::str::from_utf8(home) else {
-            panic!("non-utf8 $HOME")
-        };
-        home
+        Self::required(c"HOME")
     }
 
     pub(crate) fn xdg_runtime_dir() -> &'static str {
-        let Some(xdg_runtime_dir) = getenv(c"XDG_RUNTIME_DIR") else {
-            panic!("no $XDG_RUNTIME_DIR")
-        };
-        let Ok(xdg_runtime_dir) = core::str::from_utf8(xdg_runtime_dir) else {
-            panic!("non-utf8 $XDG_RUNTIME_DIR")
-        };
-        xdg_runtime_dir
-    }
-
-    pub(crate) fn xdg_config_dir() -> Option<&'static str> {
-        let xdg_config_dir = getenv(c"XDG_CONFIG_DIR")?;
-        let Ok(xdg_config_dir) = core::str::from_utf8(xdg_config_dir) else {
-            panic!("non-utf8 $XDG_CONFIG_DIR")
-        };
-        Some(xdg_config_dir)
+        Self::required(c"XDG_RUNTIME_DIR")
     }
 
     pub(crate) fn niri_socket() -> Option<&'static str> {
-        let niri_socket = getenv(c"NIRI_SOCKET")?;
-        let Ok(niri_socket) = core::str::from_utf8(niri_socket) else {
-            panic!("non-utf8 $NIRI_SOCKET");
+        Self::optional(c"NIRI_SOCKET")
+    }
+
+    pub(crate) fn required(name: &'static CStr) -> &'static str {
+        Self::optional(name).unwrap_or_else(|| panic!("no ${}", name.to_str().unwrap_or_default()))
+    }
+
+    fn optional(name: &'static CStr) -> Option<&'static str> {
+        let value = getenv(name)?;
+        let Ok(value) = core::str::from_utf8(value) else {
+            panic!("non-utf8 ${}", name.to_str().unwrap_or_default())
         };
-        Some(niri_socket)
+        Some(value)
     }
 
     pub(crate) fn rust_log() -> Option<&'static [u8]> {

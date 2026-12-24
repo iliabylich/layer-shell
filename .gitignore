@@ -6,3 +6,4 @@ src/dbus/interfaces
 *.data
 /test-install
 Cargo.lock
+.env

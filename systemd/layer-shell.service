@@ -1,9 +1,11 @@
 [Unit]
 Description=Layer Shell
+ConditionPathExists=%E/layer-shell/env
 Requires=pipewire-mon.socket weather-mon.socket niri.service tray-mon.socket
 After=pipewire-mon.socket weather-mon.socket niri.service tray-mon.socket
 
 [Service]
+EnvironmentFile=%E/layer-shell/env
 ExecStart=layer-shell
 WorkingDirectory=%h
 Restart=on-failure

@@ -43,13 +43,12 @@ impl IO {
 
         let home = EnvHelper::home();
         let xdg_runtime_dir = EnvHelper::xdg_runtime_dir();
-        let xdg_config_dir = EnvHelper::xdg_config_dir();
 
         Self {
             epoll: Epoll::new(),
             emitter: Emitter::new(callback, data),
 
-            config: Config::read(xdg_config_dir, home),
+            config: Config::read(),
 
             timer: Timer::new(),
             pw: PW::new(xdg_runtime_dir),
