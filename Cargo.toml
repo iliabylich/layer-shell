@@ -48,6 +48,7 @@ path = "src/examples/just-io.rs"
 name = "layer-shell"
 maintainer = "Ilya Bylich"
 extended-description = ""
+maintainer-scripts = "debian/"
 assets = [
     [
         "builddir/ui/layer-shell",
