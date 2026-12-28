@@ -80,8 +80,9 @@ fn expand_home(arg: &str, home: &str) -> StringRef {
 
     let mut buf = [0; 256];
     let mut writer = ArrayWriter::new(&mut buf);
-    for part in arg.split('~') {
-        write!(&mut writer, "{home}{part}")
+    for (idx, part) in arg.split('~').enumerate() {
+        let separator = if idx == 0 { "" } else { home };
+        write!(&mut writer, "{separator}{part}")
             .unwrap_or_else(|_| panic!("command is too long for 256 bytes long buffer"));
     }
     let s = core::str::from_utf8(writer.as_bytes())
