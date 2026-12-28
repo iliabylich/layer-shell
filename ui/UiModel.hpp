@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QString>
 #include <QVector>
+#include <optional>
 
 class QIcon;
 class QSocketNotifier;
@@ -71,6 +72,7 @@ Q_SIGNALS:
 private:
   static void eventReceived(const IoEvent *event, void *data);
   void handleEvent(const struct IoEvent &event);
+  void emitSoundChanged();
 
   void operator()(const Event::Memory &e);
   void operator()(const Event::CPU &e);
@@ -93,4 +95,6 @@ private:
 
   IO *io;
   QSocketNotifier *io_notifier_ = nullptr;
+  std::optional<Event::Sound> sound_;
+  Event::SoundOutput::Kind sound_output_ = Event::SoundOutput::Kind::Other;
 };

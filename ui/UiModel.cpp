@@ -189,7 +189,11 @@ QString weather_summary(float temperature, WeatherCode code) {
       .arg(weather_description(code));
 }
 
-QString sound(uint8_t volume, bool muted) {
+QString sound(uint8_t volume, bool muted, Event::SoundOutput::Kind output) {
+  if (output == Event::SoundOutput::Kind::Headphones) {
+    return volume == 0 || muted ? "󰟎" : "󰋋";
+  }
+
   QString icon = "";
   if (volume == 0 || muted) {
     icon = "󰝟";
@@ -316,9 +320,20 @@ void UiModel::operator()(const Event::KbModToggled &e) {
   Q_EMIT kbModChanged(icon, text);
 }
 void UiModel::operator()(const Event::Sound &e) {
-  Q_EMIT soundChanged(e.volume, fmt::sound(e.volume, e.muted));
+  sound_ = e;
+  emitSoundChanged();
 }
-void UiModel::operator()([[maybe_unused]] const Event::SoundOutput &e) {}
+void UiModel::operator()(const Event::SoundOutput &e) {
+  sound_output_ = e.kind;
+  emitSoundChanged();
+}
+void UiModel::emitSoundChanged() {
+  if (!sound_) {
+    return;
+  }
+  Q_EMIT soundChanged(sound_->volume, fmt::sound(sound_->volume, sound_->muted,
+                                                 sound_output_));
+}
 void UiModel::operator()(
     [[maybe_unused]] const Event::ToggleSessionScreen &e_) {
   Q_EMIT sessionToggleRequested();
