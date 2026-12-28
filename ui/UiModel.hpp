@@ -78,6 +78,7 @@ private:
   void operator()(const Event::Language &e);
   void operator()(const Event::Weather &e);
   void operator()(const Event::Network &e);
+  void operator()(const Event::NetworkDisconnected &e);
   void operator()(const Event::UploadSpeed &e);
   void operator()(const Event::DownloadSpeed &e);
   void operator()(const Event::Tray::AppAdded &e);
@@ -86,6 +87,7 @@ private:
   void operator()(const Event::Tray::AppRemoved &e);
   void operator()(const Event::KbModToggled &e);
   void operator()(const Event::Sound &e);
+  void operator()(const Event::SoundOutput &e);
   void operator()(const Event::ToggleSessionScreen &e);
   void operator()(const Event::Exit &e);
 

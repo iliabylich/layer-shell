@@ -51,6 +51,10 @@ impl Module for PW {
         match event {
             PWEvent::Volume(volume) => self.volume = Some(volume),
             PWEvent::Mute(muted) => self.muted = Some(muted),
+            PWEvent::Output(kind) => {
+                emitter.emit(&IoEvent::SoundOutput { kind });
+                return Ok(());
+            }
         }
         if let Some(volume) = self.volume
             && let Some(muted) = self.muted
@@ -81,6 +85,25 @@ impl AsFd for PW {
 enum PWEvent {
     Volume(u8),
     Mute(bool),
+    Output(SoundOutputKind),
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SoundOutputKind {
+    Speakers,
+    Headphones,
+    Other,
+}
+
+impl From<u8> for SoundOutputKind {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => Self::Speakers,
+            1 => Self::Headphones,
+            _ => Self::Other,
+        }
+    }
 }
 
 impl PWEvent {
@@ -98,6 +121,7 @@ impl PWEvent {
                 })?;
                 Ok(Self::Mute(muted))
             }
+            3 => Ok(Self::Output(SoundOutputKind::from(buf[1]))),
 
             kind => {
                 log::error!("malformed byte sequence, starts with {kind}");

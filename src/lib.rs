@@ -30,8 +30,8 @@ mod utils;
 pub use event::IoEvent;
 pub use modules::{
     DAILY_WEATHER_FORECAST_LENGTH, HOURLY_WEATHER_FORECAST_LENGTH, KbModKind, MAX_CPU_COUNT,
-    MaybeRootTrayElement, TrayElement, TrayLabel, TrayMenu, WeatherCode, WeatherOnDay,
-    WeatherOnHour,
+    MaybeRootTrayElement, SoundOutputKind, TrayElement, TrayLabel, TrayMenu, WeatherCode,
+    WeatherOnDay, WeatherOnHour,
 };
 pub use utils::{FixedSizeArrray, StringRef};
 

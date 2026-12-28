@@ -289,6 +289,9 @@ void UiModel::operator()(const Event::Weather &e) {
 void UiModel::operator()(const Event::Network &e) {
   Q_EMIT networkSsidAndStrengthChanged(fmt::network_name(e.ssid, e.strength));
 }
+void UiModel::operator()(const Event::NetworkDisconnected &) {
+  Q_EMIT networkSsidAndStrengthChanged(QStringLiteral("--"));
+}
 void UiModel::operator()(const Event::UploadSpeed &e) {
   Q_EMIT networkUploadSpeedChanged(fmt::network_speed(e.bytes_per_sec));
 }
@@ -315,6 +318,7 @@ void UiModel::operator()(const Event::KbModToggled &e) {
 void UiModel::operator()(const Event::Sound &e) {
   Q_EMIT soundChanged(e.volume, fmt::sound(e.volume, e.muted));
 }
+void UiModel::operator()([[maybe_unused]] const Event::SoundOutput &e) {}
 void UiModel::operator()(
     [[maybe_unused]] const Event::ToggleSessionScreen &e_) {
   Q_EMIT sessionToggleRequested();

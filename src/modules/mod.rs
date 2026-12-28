@@ -24,6 +24,7 @@ pub use weather::Weather;
 
 pub use cpu::MAX_CPU_COUNT;
 pub use kb_mod::KbModKind;
+pub use pw::SoundOutputKind;
 pub use tray::{MaybeRootTrayElement, TrayElement, TrayLabel, TrayMenu};
 pub use weather::{
     DAILY_WEATHER_FORECAST_LENGTH, HOURLY_WEATHER_FORECAST_LENGTH, WeatherCode, WeatherOnDay,

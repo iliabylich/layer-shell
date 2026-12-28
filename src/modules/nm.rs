@@ -61,6 +61,7 @@ impl Module for NM {
                 ssid: ssid.clone(),
                 strength,
             },
+            NMEvent::Disconnected => IoEvent::NetworkDisconnected,
         };
 
         emitter.emit(&event);
@@ -85,6 +86,7 @@ enum NMEvent {
     UploadSpeed { bytes_per_sec: u64 },
     DownloadSpeed { bytes_per_sec: u64 },
     SsidAndStrength { ssid: StringRef, strength: u8 },
+    Disconnected,
 }
 
 impl NMEvent {
@@ -117,6 +119,8 @@ impl NMEvent {
                 },
                 strength: buf[1],
             }),
+
+            4 => Ok(Self::Disconnected),
 
             kind => {
                 log::error!("malformed byte sequence, starts with {kind}");

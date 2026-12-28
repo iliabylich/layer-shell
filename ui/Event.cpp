@@ -168,6 +168,23 @@ Event::KbModToggled::KbModToggled(const IoEvent::KbModToggled_Body &data)
 }
 Event::Sound::Sound(const IoEvent::Sound_Body &data)
     : volume(data.volume), muted(data.muted) {}
+Event::SoundOutput::SoundOutput(const IoEvent::SoundOutput_Body &data) {
+  switch (data.kind) {
+  case SoundOutputKind::Speakers:
+    kind = Event::SoundOutput::Kind::Speakers;
+    break;
+  case SoundOutputKind::Headphones:
+    kind = Event::SoundOutput::Kind::Headphones;
+    break;
+  case SoundOutputKind::Other:
+    kind = Event::SoundOutput::Kind::Other;
+    break;
+  default:
+    qDebug() << "unknown SoundOutputKind " << static_cast<int>(data.kind)
+             << "\n";
+    std::abort();
+  }
+}
 
 Event Event::from(const IoEvent &event) {
   switch (event.tag) {
@@ -183,6 +200,8 @@ Event Event::from(const IoEvent &event) {
     return Event(event.weather);
   case IoEvent::Tag::NetworkSsidAndStrength:
     return Event(event.network_ssid_and_strength);
+  case IoEvent::Tag::NetworkDisconnected:
+    return Event(Event::NetworkDisconnected());
   case IoEvent::Tag::UploadSpeed:
     return Event(event.upload_speed);
   case IoEvent::Tag::DownloadSpeed:
@@ -203,6 +222,8 @@ Event Event::from(const IoEvent &event) {
     return Event(Event::Exit());
   case IoEvent::Tag::Sound:
     return Event(event.sound);
+  case IoEvent::Tag::SoundOutput:
+    return Event(event.sound_output);
   }
 
   qDebug() << "unknown IoEvent::Tag " << static_cast<int>(event.tag) << "\n";

@@ -68,6 +68,8 @@ struct Event {
     Network(const IoEvent::NetworkSsidAndStrength_Body &data);
   };
 
+  struct NetworkDisconnected {};
+
   struct UploadSpeed {
     uint64_t bytes_per_sec;
 
@@ -173,13 +175,22 @@ struct Event {
     Sound(const IoEvent::Sound_Body &data);
   };
 
+  struct SoundOutput {
+    enum class Kind { Speakers, Headphones, Other };
+
+    Kind kind;
+
+    SoundOutput(const IoEvent::SoundOutput_Body &data);
+  };
+
   struct ToggleSessionScreen {};
   struct Exit {};
 
   using Value =
-      std::variant<Memory, CPU, Time, Language, Weather, Network, UploadSpeed,
-                   DownloadSpeed, Tray::AppAdded, Tray::AppIconUpdated,
-                   Tray::AppMenuUpdated, Tray::AppRemoved, KbModToggled, Sound,
+      std::variant<Memory, CPU, Time, Language, Weather, Network,
+                   NetworkDisconnected, UploadSpeed, DownloadSpeed,
+                   Tray::AppAdded, Tray::AppIconUpdated, Tray::AppMenuUpdated,
+                   Tray::AppRemoved, KbModToggled, Sound, SoundOutput,
                    ToggleSessionScreen, Exit>;
 
   static Event from(const IoEvent &nt);

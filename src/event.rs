@@ -1,6 +1,6 @@
 use crate::{
     DAILY_WEATHER_FORECAST_LENGTH, FixedSizeArrray, HOURLY_WEATHER_FORECAST_LENGTH, KbModKind,
-    MAX_CPU_COUNT, StringRef, TrayMenu, WeatherCode, WeatherOnDay, WeatherOnHour,
+    MAX_CPU_COUNT, SoundOutputKind, StringRef, TrayMenu, WeatherCode, WeatherOnDay, WeatherOnHour,
 };
 
 #[derive(Debug)]
@@ -30,6 +30,7 @@ pub enum IoEvent {
         ssid: StringRef,
         strength: u8,
     },
+    NetworkDisconnected,
     UploadSpeed {
         bytes_per_sec: u64,
     },
@@ -61,5 +62,8 @@ pub enum IoEvent {
     Sound {
         volume: u8,
         muted: bool,
+    },
+    SoundOutput {
+        kind: SoundOutputKind,
     },
 }
