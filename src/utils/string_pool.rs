@@ -1,3 +1,4 @@
+use core::ffi::c_char;
 use string_bath::StringPool;
 
 const SLOTS_COUNT: usize = 100;
@@ -10,7 +11,7 @@ pub type StringRef = string_bath::StringRef<'static, STRING_LEN>;
 
 pub trait StringRefExt {
     fn new(s: &str) -> Self;
-    fn as_const_ptr(&self) -> *const i8;
+    fn as_const_ptr(&self) -> *const c_char;
     fn empty() -> Self;
 }
 
@@ -23,8 +24,8 @@ impl StringRefExt for StringRef {
         }
     }
 
-    fn as_const_ptr(&self) -> *const i8 {
-        self.as_str().as_ptr().cast::<i8>()
+    fn as_const_ptr(&self) -> *const c_char {
+        self.as_str().as_ptr().cast::<c_char>()
     }
 
     fn empty() -> Self {

@@ -2,7 +2,7 @@ use crate::{
     FixedSizeArrray,
     utils::{ArrayWriter, StringRef, StringRefExt},
 };
-use core::fmt::Write;
+use core::{ffi::c_char, fmt::Write};
 use libc::{_exit, O_WRONLY, STDERR_FILENO, STDOUT_FILENO, close, dup2, execvp, fork, open};
 
 pub struct SpawnHelper;
@@ -32,7 +32,7 @@ fn try_spawn(cmd: &str, home: &str) -> Result<(), ()> {
         })?;
     }
 
-    let mut c_argv = FixedSizeArrray::<10, *mut i8>::new();
+    let mut c_argv = FixedSizeArrray::<10, *mut c_char>::new();
     for idx in 0..argv.len() {
         let Some(arg) = argv.get(idx) else {
             log::error!("malformed state: failed to get index {idx}");
